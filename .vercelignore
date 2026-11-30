@@ -1,0 +1,10 @@
+node_modules
+.next
+.vercel
+.git
+.env*
+razorpay-keys.json
+data
+.test-dist
+*.tsbuildinfo
+next-env.d.ts
