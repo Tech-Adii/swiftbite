@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f8fafc;
+  --surface: #ffffff;
+  --brand: #ff5a36;
+  --brand-hover: #e64827;
+  --brand-soft: #fff1ed;
+  --emerald: #10b981;
+  --emerald-soft: #ecfdf5;
+  --ink: #111827;
+  --muted: #4b5563;
+}
+
+.dark {
+  --bg-canvas: #0b0f17;
+  --surface: #111827;
+  --brand: #ff5a36;
+  --brand-hover: #ff704e;
+  --brand-soft: #2a1714;
+  --emerald: #10b981;
+  --emerald-soft: #06281e;
+  --ink: #f8fafc;
+  --muted: #94a3b8;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Hide horizontal scrollbar on Swiggy-style shelves while preserving scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
